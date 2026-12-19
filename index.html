@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="WaterWise 22 provides local water supply information for residents of Ward 22, Kathmandu.">
+
+    <title>WaterWise 22 | Local Water Guide</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#" class="logo">WaterWise <span>22</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#water-information">Water Information</a></li>
+                <li><a href="#report">Report</a></li>
+            </ul>
+
+            <button id="themeButton" type="button">
+                Dark Mode
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="eyebrow">SDG 6 · CLEAN WATER AND SANITATION</p>
+
+                <h1>Know Your Water.<br>Plan Your Day.</h1>
+
+                <p>
+                    Find local water supply information, explore available
+                    sources and stay informed about water availability
+                    in your community.
+                </p>
+
+                <a href="#water-information" class="main-button">
+                    Explore Water Information
+                </a>
+            </div>
+<img
+    src="images/water-hero.jpg"
+    alt="Traditional stone water spout in Kathmandu"
+    class="hero-image"
+>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+
+            <p class="section-label">THE LOCAL ISSUE</p>
+
+            <h2>Why Water Information Matters</h2>
+
+            <p>
+                Access to clean and affordable water is essential for
+                everyday life. However, residents may find it difficult
+                to get clear information about local water supply days,
+                available hours and water prices.
+            </p>
+
+            <p>
+                WaterWise 22 aims to make local water information easier
+                to find and understand.
+            </p>
+<img
+    src="images/water-tap-jpg.jpg"
+    alt="Water storage tank used for storing water"
+    class="about-image"
+>
+        </section>
+
+        <!-- Water Information Section -->
+        <section id="water-information" class="information-section">
+
+            <p class="section-label">EXPLORE YOUR AREA</p>
+
+            <h2>Local Water Information</h2>
+
+            <p>
+                Search and explore the available water information
+                collected for the selected locality.
+            </p>
+
+            <!-- Search and Filters -->
+            <div class="filters">
+
+                <div class="filter-group">
+                    <label for="searchInput">Search water information</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name or tole..."
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="typeFilter">Water source type</label>
+                    <select id="typeFilter">
+                        <option value="all">All types</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+    <label for="sortSelect">Sort by</label>
+    <select id="sortSelect">
+        <option value="default">Default order</option>
+        <option value="hours-desc">Longest supply duration first</option>
+        <option value="hours-asc">Shortest supply duration first</option>
+    </select>
+</div>
+
+                <label class="saved-filter">
+                    <input type="checkbox" id="savedOnly">
+                    Show saved information only
+                </label>
+
+            </div>
+
+            <!-- Summary -->
+            <div id="summary" class="summary-panel" aria-live="polite">
+                Loading water information...
+            </div>
+<!-- Data Loading Message -->
+<p id="dataMessage" role="status" aria-live="polite"></p>
+
+            <!-- JavaScript will display records here -->
+            <div id="waterCards" class="water-grid"></div>
+
+        </section>
+
+        <!-- Report Form -->
+        <section id="report" class="report-section">
+
+            <p class="section-label">COMMUNITY CONTRIBUTION</p>
+
+            <h2>Share Water Information</h2>
+
+            <p>
+                Know about a local water source or a change in its
+                supply information? Submit the details below.
+            </p>
+
+            
+<form id="reportForm" novalidate>
+
+    <!-- Source Name -->
+    <div class="form-group">
+        <label for="sourceName">Source name *</label>
+        <input type="text" id="sourceName" maxlength="80" required>
+        <span id="sourceNameError" class="error-message"
+            aria-live="polite"></span>
+    </div>
+
+    <!-- Tole Name -->
+    <div class="form-group">
+        <label for="tole">Tole name *</label>
+        <input type="text" id="tole" maxlength="80" required>
+        <span id="toleError" class="error-message"
+            aria-live="polite"></span>
+    </div>
+
+    <!-- Water Source Type -->
+    <div class="form-group">
+        <label for="sourceType">Water source type *</label>
+       <select id="sourceType" required>
+    <option value="" selected disabled hidden>Select type</option>
+    <option value="Public Tap">Public Tap</option>
+    <option value="Private Tap">Private Tap</option>
+    <option value="Tanker">Tanker</option>
+    <option value="Jar Water">Jar Water</option>
+    <option value="Other">Other</option>
+</select>
+        <span id="sourceTypeError" class="error-message"
+            aria-live="polite"></span>
+    </div>
+
+    <!-- Supply Days -->
+    <div class="form-group">
+    <label for="supplyDate">Supply date</label>
+  <input type="text"
+       id="supplyDate"
+       placeholder="Enter supply date (DD/MM/YYYY)"
+       onfocus="this.type='date'"
+       onblur="if(!this.value) this.type='text'"
+       required>
+    <small id="supplyDateError" class="field-error"></small>
+</div>
+    <!-- Supply Hours -->
+    <div class="form-group">
+       <label for="hours">Supply duration (hours)</label>
+        <input type="number" id="hours" min="0" max="24" step="0.5" required>
+        <span id="hoursError" class="error-message"
+            aria-live="polite"></span>
+    </div>
+
+    <!-- Price -->
+    <div class="form-group">
+    <label for="price">Reported price (Rs., optional)</label>
+    <input type="number" id="price" min="0" step="0.01"
+        placeholder="Enter price if available">
+    <span id="priceError" class="error-message"
+        aria-live="polite"></span>
+    </div>
+
+    <!-- Water Quality -->
+    <div class="form-group">
+        <label for="quality">Water quality information *</label>
+       <select id="quality" required>
+    <option value="" selected disabled hidden>Select information</option>
+    <option value="Tested">Tested (source cited)</option>
+    <option value="Not tested">Not tested / Unknown</option>
+    <option value="Reported concern">Reported concern (unverified)</option>
+</select>
+        <span id="qualityError" class="error-message"
+            aria-live="polite"></span>
+    </div>
+
+    <!-- Additional Note -->
+    <div class="form-group">
+        <label for="note">Additional note (optional)</label>
+        <textarea id="note" rows="3" maxlength="150"></textarea>
+    </div>
+
+    <button type="submit" class="submit-button">
+        Submit Information
+    </button>
+
+</form>
+
+
+            <p id="formMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>WaterWise 22 | SDG 6: Clean Water and Sanitation</p>
+        <p>Web Technology Assignment</p>
+    </footer>
+
+</body>
+</html>
