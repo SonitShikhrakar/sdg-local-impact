@@ -1,14 +1,17 @@
-# WardRide 22 – Public Transport Guide
+# WaterWise 22 – Local Clean Water Information Guide
 
 ## Project Overview
-WardRide 22 is a web-based public transport guide focused on Ward 22, Kathmandu.
+WaterWise 22 is a web-based project focused on clean water information in a selected locality of Kathmandu, Nepal.
 
-The project aims to make information about nearby public transport routes and transport hubs, such as NAC and Ratnapark, easier to find.
+The project aims to make useful information about local drinking-water facilities and water-related resources easier to access.
 
 ## Sustainable Development Goal
-**SDG 11: Sustainable Cities and Communities**
+**SDG 6: Clean Water and Sanitation**
 
-This project supports the goal of making cities and human settlements inclusive, safe, resilient and sustainable.
+This project is related to the goal of ensuring availability and sustainable management of water and sanitation for all.
+
+## Project Area
+Ward 22, Kathmandu, with a focus on selected nearby localities such as New Road, Sundhara and Te Bahal. The final geographical coverage will be confirmed through research.
 
 ## Technologies Used
 - HTML5
@@ -19,4 +22,3 @@ This project supports the goal of making cities and human settlements inclusive,
 
 ## Project Status
 Currently in development.
-
