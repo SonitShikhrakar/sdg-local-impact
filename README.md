@@ -50,6 +50,7 @@ A local server is needed because the website loads `data.json` using the JavaScr
 
 ## Live Website
 
+visit waterwise 22[ https://sonitshikhrakar.github.io/sdg-local-impact/]
 
 ## Project Purpose
 The purpose of this project is to practise HTML, CSS, JavaScript, JSON, and basic web development while creating a website related to a local community issue.
