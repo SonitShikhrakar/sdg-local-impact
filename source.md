@@ -1,41 +1,35 @@
-# WaterWise 22 – Data Sources
+# Sources
 
-**Project:** WaterWise 22  
-**SDG:** SDG 6 – Clean Water and Sanitation  
-**Location:** Ward No. 22, Tewahal, Kathmandu, Nepal
+This file contains the sources used while preparing the WaterWise 22 project.
 
-## 1. Kathmandu Metropolitan City – Ward No. 22
+## 1. Primary Data Collection
+The following table records the sources of information for each locality.
+| Record | Locality | Source of Information | Date Collected |
+|---|---|---|---|
+| 1 | Tewahal | Local Resident | 12/17/2026 |
+| 2 | Khichapokhari | Local Shopkeeper | 12/17/2026 |
+| 3 | New Road |   Local Resident  | 12/17/2026 |
+| 4 | RNAC | Local Business Owner | 12/17/2026 |
+| 5 | Sabal Bahal | Local Resident | 12/18/2026 |
+| 6 | Sundhara |  Local Resident  | 12/18/2026 |
+| 7 | Tadha Bahal | Local Shopkeeper | 12/18/2026 |
+| 8 | Pyukha |  Local Resident  | 12/18/2026 |
+| 9 | Wotu |  Local Resident  | 12/18/2026 |
+| 10 | Dharmapath | Local Resident | 12/18/2026 |
+| 11 | Gana Bahal |  Local Resident  | 12/19/2026 |
+| 12 | Bhotebahal | Local Shopkeeper | 12/19/2026 |
+| 13 | New Road Gate | Local Resident | 12/19/2026 |
+| 14 | Wotu Guccha Tole |  Local Resident  | 12/19/2026 |
+| 15 | Wotu Narayan Galli | Local Resident | 12/19
+2026 |
 
-**Website:** https://kathmandu.gov.np/en/wards/ward-22
+## 2. Images
+Water Hero Image
+File: images/water-hero.jpg
+Original image URL: [https://theannapurnaexpress.com/story/55353/]
+Water Tap Image
+File: images/water-tap-jpg.jpg
+Original image URL: [https://english.ratopati.com/story/12001/the-melamchi-water--supply-project]
 
-**Information used:** Official information confirming the location of Ward No. 22.
-
-**Purpose:** To identify the project's selected locality.
-
-**Accessed:** 19 December 2026.
-
-## 2. Kathmandu Upatyaka Khanepani Limited (KUKL) – Water Distribution Schedule
-
-**Website:** https://kukl.org.np/downloads/water-distribution-schedule
-
-**Information used:** Official water distribution schedules published by KUKL.
-
-**Purpose:** To research local water distribution information.
-
-**Accessed:** 19 December 2026.
-
-## 3. World Health Organization (WHO) – Drinking Water Statistics
-
-**Website:** https://www.who.int/news/item/26-08-2023-2.2-billion-people-worldwide-lack-access-to-safe-drinking-water--who-unicef
-
-**Information used:** WHO and UNICEF reported that 2.2 billion people lacked safely managed drinking water in 2022.
-
-**Purpose:** To explain the global importance of SDG 6.
-
-**Accessed:** 19 December 2026.
-
-## 4. Local Water Information Records
-
-Local water information records will be added to `data.json` only after their details and sources have been checked.
-
-Each record must include its source and verification date. Unverified supply timings, prices and water-quality claims will not be presented as confirmed facts.
+## 3. Data Collection Note
+Information about water sources, supply availability, supply hours, and prices was collected for this academic project. The information was organized into 15 records for the selected localities.

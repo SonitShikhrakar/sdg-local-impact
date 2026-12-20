@@ -1,49 +1,31 @@
-
-/* ==========================================
-   WaterWise 22 - Main Stylesheet
-   Theme: Forest Green, Jade and Warm Ivory
-========================================== */
-
-
-/* 1. Colour Variables */
-
 :root {
     --primary: #123C3A;
     --primary-dark: #0B2928;
     --accent: #287C70;
     --accent-light: #D9E9DF;
-
     --background: #F6F3E9;
     --surface: #FFFFFF;
     --surface-soft: #EEF2E9;
-
     --text: #203633;
     --muted: #687B73;
-
     --border: #D8E1D9;
     --gold: #D5A85B;
-
     --success: #287C55;
     --error: #B44242;
-
     --shadow: 0 8px 25px rgba(18, 60, 58, 0.08);
     --radius: 14px;
 }
-
-
-/* 2. General Reset */
+/* 2. General Styles */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
-
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--background);
@@ -52,47 +34,19 @@ body {
     transition: background 0.3s, color 0.3s;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
-}
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-a {
-    color: var(--accent);
 }
 
 button {
     cursor: pointer;
 }
+a {
+    color: var(--accent);
+}
 
 img {
     max-width: 100%;
-}
-
-
-/* 3. Keyboard Accessibility */
-
-.skip-link {
-    position: absolute;
-    top: -60px;
-    left: 15px;
-    z-index: 1000;
-    background: var(--primary);
-    color: white;
-    padding: 10px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.skip-link:focus {
-    top: 10px;
 }
 
 :focus-visible {
@@ -100,8 +54,7 @@ img {
     outline-offset: 3px;
 }
 
-
-/* 4. Header and Navigation */
+/* 3. Header and Navigation */
 
 .site-header {
     background: var(--primary);
@@ -111,7 +64,6 @@ img {
     z-index: 100;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
-
 .navbar {
     max-width: 1200px;
     margin: auto;
@@ -126,8 +78,8 @@ img {
     color: white;
     font-size: 25px;
     font-weight: 800;
-    text-decoration: none;
     letter-spacing: -0.8px;
+    text-decoration: none;
 }
 
 .logo span {
@@ -151,7 +103,6 @@ img {
 .nav-links a:hover {
     color: var(--gold);
 }
-
 #themeButton {
     background: var(--accent);
     color: white;
@@ -161,76 +112,66 @@ img {
     font-weight: 600;
     transition: background 0.2s;
 }
-
 #themeButton:hover {
     background: #359584;
 }
 
-
-/* 5. Hero Section */
-
+/* 4. Hero Section */
 .hero {
-    min-height: 480px;
+    min-height: 420px;
     display: flex;
     align-items: center;
-    background:
-        radial-gradient(
-            circle at 85% 25%,
-            rgba(213, 168, 91, 0.22),
-            transparent 28%
-        ),
-        linear-gradient(
-            120deg,
-            #123C3A 0%,
-            #1B5B50 65%,
-            #287C70 100%
-        );
+    background: #123C3A;
     color: white;
     padding: 80px 8%;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
 }
-
-.hero::after {
-    content: "";
+.hero-image {
     position: absolute;
-    width: 350px;
-    height: 350px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 50%;
-    right: -100px;
-    bottom: -180px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
 }
-
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 41, 40, 0.90),
+        rgba(11, 41, 40, 0.55),
+        rgba(11, 41, 40, 0.10)
+    );
+    z-index: -1;
+}
 .hero-content {
-    max-width: 750px;
+    max-width: 600px;
     position: relative;
     z-index: 1;
 }
-
-.eyebrow,
-.section-label {
+.eyebrow, .section-label {
     color: var(--gold);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 16px;
 }
-
 .hero h1 {
     font-size: clamp(38px, 6vw, 65px);
     line-height: 1.12;
     margin-bottom: 22px;
     letter-spacing: -1.5px;
 }
-
 .hero-content > p:not(.eyebrow) {
     max-width: 620px;
     font-size: 18px;
     color: #E1EEE8;
     margin-bottom: 30px;
 }
-
 .main-button {
     display: inline-block;
     background: var(--gold);
@@ -241,27 +182,22 @@ img {
     text-decoration: none;
     transition: transform 0.2s, background 0.2s;
 }
-
 .main-button:hover {
     background: #E5BD78;
     transform: translateY(-2px);
 }
-
-
-/* 6. About Section */
+/* 5. About Section */
 
 .about-section {
     max-width: 1100px;
     margin: auto;
     padding: 75px 25px;
 }
-
 .about-section .section-label,
 .information-section .section-label,
 .report-section .section-label {
     color: var(--accent);
 }
-
 .about-section h2,
 .information-section h2,
 .report-section h2 {
@@ -277,54 +213,36 @@ img {
     margin-bottom: 15px;
     font-size: 16px;
 }
-
-.summary-panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--gold);
-    padding: 25px;
-    border-radius: var(--radius);
-    margin-top: 28px;
-    box-shadow: var(--shadow);
+.about-image {
+    width: 100%;
+    height: 280px;
+    margin-top: 25px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(18, 60, 58, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
-.summary-panel h3 {
-    color: var(--primary);
-    margin-bottom: 10px;
+.about-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 28px rgba(18, 60, 58, 0.20);
 }
-
-.summary-panel p {
-    color: var(--muted);
-    margin-bottom: 8px;
-}
-
-.summary-panel a {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-
-/* 7. Water Information Section */
-
+/* 6. Water Information Section */
 .information-section {
     padding: 75px 25px;
     background: var(--surface-soft);
 }
-
 .information-section > h2,
 .information-section > p {
     max-width: 1150px;
     margin-left: auto;
     margin-right: auto;
 }
-
 .information-section > p:not(.section-label) {
     color: var(--muted);
     margin-bottom: 25px;
 }
-
-
-/* 8. Search, Filter and Sort Controls */
+/* 7. Search, Filter and Sort Controls */
 
 .filters {
     max-width: 1150px;
@@ -334,25 +252,20 @@ img {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
-
-.filter-group {
+.filter-group, .form-group {
     display: flex;
     flex-direction: column;
     gap: 9px;
 }
-
-.filter-group label,
-.form-group label {
+.filter-group label, .form-group label {
     color: var(--text);
     font-size: 14px;
     font-weight: 700;
 }
-
 .filter-group input,
 .filter-group select,
 .form-group input,
@@ -367,7 +280,6 @@ img {
     border-radius: 8px;
     transition: border 0.2s, box-shadow 0.2s;
 }
-
 .filter-group input:focus,
 .filter-group select:focus,
 .form-group input:focus,
@@ -376,6 +288,14 @@ img {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(40, 124, 112, 0.12);
     outline: none;
+}
+select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+select:invalid {
+    color: var(--muted);
 }
 
 .saved-filter {
@@ -393,54 +313,31 @@ img {
     height: 18px;
     accent-color: var(--accent);
 }
+/* 8. Results Summary */
 
-
-/* 9. Results Summary */
-
-#summary {
+.summary-panel {
     max-width: 1150px;
     margin: 25px auto;
-    border-left-color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
-
-#summary h3 {
-    color: var(--primary);
-    margin-bottom: 12px;
-}
-
-.summary-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 35px;
-}
-
-.summary-stats p {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+.summary-panel p {
     color: var(--muted);
+    margin-bottom: 8px;
 }
 
-.summary-stats strong {
-    font-size: 27px;
-    color: var(--accent);
-}
+/* 9. Messages */
 
-.summary-stats span {
-    font-size: 14px;
-}
-
-
-/* 10. Messages */
-
-#dataMessage,
-#formMessage {
+#dataMessage, #formMessage {
     max-width: 1150px;
     margin: 15px auto;
     color: var(--muted);
     font-weight: 600;
 }
-
 #formMessage {
     color: var(--success);
 }
@@ -454,9 +351,7 @@ img {
     border: 1px dashed var(--border);
     border-radius: var(--radius);
 }
-
-
-/* 11. Water Information Cards */
+/* 10. Water Information Cards */
 
 .water-grid {
     max-width: 1150px;
@@ -472,14 +367,15 @@ img {
     border-radius: var(--radius);
     padding: 22px;
     box-shadow: var(--shadow);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .water-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(18, 60, 58, 0.13);
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 12px rgba(40, 124, 112, 0.25),
+        0 0 25px rgba(40, 124, 112, 0.18),
+        0 8px 20px rgba(18, 60, 58, 0.12);
 }
-
 .card-top {
     display: flex;
     justify-content: space-between;
@@ -487,7 +383,6 @@ img {
     gap: 10px;
     margin-bottom: 18px;
 }
-
 .source-type {
     display: inline-block;
     background: var(--accent-light);
@@ -497,7 +392,6 @@ img {
     font-size: 12px;
     font-weight: 700;
 }
-
 .favourite-button {
     border: 1px solid var(--border);
     background: var(--surface);
@@ -507,7 +401,6 @@ img {
     font-size: 13px;
     font-weight: 700;
 }
-
 .favourite-button:hover {
     background: var(--accent-light);
 }
@@ -522,7 +415,6 @@ img {
     color: var(--muted);
     margin-bottom: 17px;
 }
-
 .card-details {
     border-top: 1px solid var(--border);
     padding-top: 15px;
@@ -533,11 +425,9 @@ img {
     font-size: 14px;
     margin-bottom: 9px;
 }
-
 .card-details strong {
     color: var(--text);
 }
-
 .card-note {
     margin-top: 12px;
     padding: 12px;
@@ -546,28 +436,22 @@ img {
     border-radius: 8px;
     font-size: 14px;
 }
-
 .record-status {
     margin-top: 12px;
     color: #936A24;
     font-size: 12px;
     font-weight: 700;
 }
-
-
-/* 12. Report Form Section */
-
+/* 11. Report Form Section */
 .report-section {
     max-width: 900px;
     margin: auto;
     padding: 75px 25px;
 }
-
 .report-section > p:not(.section-label) {
     color: var(--muted);
     margin-bottom: 25px;
 }
-
 #reportForm {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -580,8 +464,6 @@ img {
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
     gap: 8px;
 }
 
@@ -590,7 +472,8 @@ img {
     min-height: 100px;
 }
 
-.form-group:has(#note) {
+.form-group:has(#note),
+.submit-button {
     grid-column: 1 / -1;
 }
 
@@ -606,7 +489,6 @@ img {
 }
 
 .submit-button {
-    grid-column: 1 / -1;
     background: var(--primary);
     color: white;
     border: none;
@@ -620,265 +502,128 @@ img {
     background: var(--accent);
     transform: translateY(-2px);
 }
-
-
-/* 13. Footer */
-
+/* 12. Footer */
 .site-footer {
     background: var(--primary-dark);
     color: #D9E9DF;
     text-align: center;
     padding: 30px 20px;
 }
-
 .site-footer p {
     margin: 6px 0;
     font-size: 14px;
 }
-
-
-/* 14. Dark Mode */
-
+/* 13. Dark Mode */
 body.dark-mode {
     --primary: #B9DCD0;
     --primary-dark: #E0F0E8;
     --accent: #73BDA8;
     --accent-light: #29483D;
-
     --background: #142724;
     --surface: #203833;
     --surface-soft: #192F2A;
-
     --text: #EDF4EF;
     --muted: #B0C2B8;
-
     --border: #38534A;
     --gold: #E4BD78;
-
     --success: #8BD3A9;
     --error: #FF9999;
-
     --shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
-
-body.dark-mode .site-header {
-    background: #0D1F1D;
-}
-
-body.dark-mode .hero {
-    background:
-        radial-gradient(
-            circle at 85% 25%,
-            rgba(213, 168, 91, 0.12),
-            transparent 28%
-        ),
-        linear-gradient(
-            120deg,
-            #102D29,
-            #17463D 65%,
-            #205B4E
-        );
-}
-
+body.dark-mode .site-header,
 body.dark-mode .site-footer {
     background: #0D1F1D;
-    color: #D9E9DF;
 }
-
 body.dark-mode .source-type {
     color: #E5F0E9;
 }
-
 body.dark-mode .record-status {
     color: #E4BD78;
 }
-
-
-/* 15. Responsive Design - Tablets */
-
+/* 14. Tablet Design */
 @media (max-width: 900px) {
-
     .water-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     .filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .hero {
-        min-height: 420px;
-    }
-
 }
-
-
-/* 16. Responsive Design - Mobile */
-
+/* 15. Mobile Design */
 @media (max-width: 600px) {
-
     .navbar {
         padding: 14px 16px;
         flex-wrap: wrap;
         gap: 12px;
     }
-
     .logo {
         font-size: 22px;
     }
-
     .nav-links {
         order: 3;
         width: 100%;
         justify-content: space-between;
         gap: 12px;
     }
-
     .nav-links a {
         font-size: 14px;
     }
-
     #themeButton {
         margin-left: auto;
         font-size: 12px;
         padding: 8px 11px;
     }
-
     .hero {
-        min-height: 400px;
+        min-height: 380px;
         padding: 65px 23px;
     }
-
+    .hero-overlay {
+        background: rgba(11, 41, 40, 0.72);
+    }
     .hero h1 {
         font-size: 42px;
     }
-
     .hero-content > p:not(.eyebrow) {
         font-size: 16px;
     }
-
     .about-section,
-    .report-section {
-        padding: 55px 18px;
-    }
-
+    .report-section,
     .information-section {
         padding: 55px 18px;
     }
-
-    .filters {
-        grid-template-columns: 1fr;
-        padding: 18px;
+    .about-image {
+        height: 220px;
     }
-
-    .water-grid {
-        grid-template-columns: 1fr;
-    }
-
+    .filters,
+    .water-grid,
     #reportForm {
         grid-template-columns: 1fr;
+    }
+    .filters {
+        padding: 18px;
+    }
+    #reportForm {
         padding: 20px;
     }
-
     .form-group:has(#note) {
         grid-column: auto;
     }
-
-    .summary-stats {
-        gap: 20px;
-    }
-
 }
-
-
-/* 17. Small Mobile Screens */
-
+/* 16. Small Mobile Screens */
 @media (max-width: 380px) {
-
     .hero h1 {
         font-size: 35px;
     }
-
     .nav-links {
         gap: 8px;
     }
-
     .nav-links a {
         font-size: 12px;
     }
-
     .summary-panel {
         padding: 18px;
     }
-
     .water-card {
         padding: 17px;
     }
-
-}
-/* Fix dropdown appearance */
-
-select {
-    background-color: #ffffff;
-    color: #123C3A;
-    border: 1px solid #d5dcd7;
-}
-
-select option {
-    background-color: #ffffff;
-    color: #123C3A;
-}
-
-select:focus {
-    outline: 2px solid #287C70;
-    outline-offset: 2px;
-}
-
-.dark-mode select {
-    background-color: #183b38;
-    color: #ffffff;
-}
-
-.dark-mode select option {
-    background-color: #183b38;
-    color: #ffffff;
-}
-/* Dropdown placeholder appearance */
-
-select:invalid {
-    color: #888888;
-    font-weight: 400;
-}
-
-select:valid {
-    color: #123C3A;
-    font-weight: 400;
-}
-
-select option {
-    color: #123C3A;
-    font-weight: 400;
-}
-
-select:invalid option[value=""] {
-    color: #888888;
-}
-
-.dark-mode select:invalid {
-    color: #aaaaaa;
-}
-
-/* Water card hover glow effect */
-
-.water-card {
-    position: relative;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.water-card:hover {
-    transform: translateY(-5px);
-    box-shadow:
-        0 0 12px rgba(52, 226, 200, 0.25),
-        0 0 25px rgba(120, 21, 235, 0.18),
-        0 8px 20px rgba(21, 98, 214, 0.12);
 }

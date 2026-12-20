@@ -1,8 +1,4 @@
 
-// ==========================================
-// WaterWise 22 - Main JavaScript
-// ==========================================
-
 // 1. Select HTML elements
 
 const searchInput = document.getElementById("searchInput");
@@ -18,7 +14,19 @@ const reportForm = document.getElementById("reportForm");
 const formMessage = document.getElementById("formMessage");
 const themeButton = document.getElementById("themeButton");
 
+const supplyDateInput = document.getElementById("supplyDate");
 
+// Change the field to a date picker when clicked
+supplyDateInput.addEventListener("focus", () => {
+    supplyDateInput.type = "date";
+});
+
+// Change it back to text if no date was selected
+supplyDateInput.addEventListener("blur", () => {
+    if (!supplyDateInput.value) {
+        supplyDateInput.type = "text";
+    }
+});
 // 2. Store website data
 
 let waterRecords = [];
@@ -26,8 +34,7 @@ let filteredRecords = [];
 
 function readStorage(key, fallback) {
     try {
-        const saved = JSON.parse(localStorage.getItem(key));
-        return saved ?? fallback;
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
     } catch {
         return fallback;
     }
@@ -37,7 +44,7 @@ let favourites = readStorage("waterFavourites", []);
 let submittedRecords = readStorage("submittedWaterRecords", []);
 
 
-// 3. Load water information from data.json
+// 3. Load data from data.json
 
 async function loadWaterData() {
     try {
@@ -53,35 +60,29 @@ async function loadWaterData() {
             throw new Error("Invalid data format.");
         }
 
-        // Give records an ID if they do not already have one.
-        const officialRecords = data.map((record, index) => ({
-            ...record,
-            id: String(record.id ?? `official-${index + 1}`)
-        }));
-
-        waterRecords = [...officialRecords, ...submittedRecords];
+        waterRecords = [
+            ...data.map((record, index) => ({
+                ...record,
+                id: String(record.id ?? `official-${index + 1}`)
+            })),
+            ...submittedRecords
+        ];
 
         createTypeOptions();
         updateDisplay();
 
-        if (dataMessage) {
-            dataMessage.textContent = waterRecords.length === 0
-                ? "No water records have been added yet."
-                : "";
-        }
+        dataMessage.textContent = waterRecords.length
+            ? ""
+            : "No water records have been added yet.";
 
     } catch (error) {
         console.error("Data loading error:", error);
 
-        if (dataMessage) {
-            dataMessage.textContent =
-                "Water information could not be loaded. Please check data.json.";
-        }
+        dataMessage.textContent =
+            "Water information could not be loaded. Please check data.json.";
 
-        if (summary) {
-            summary.textContent =
-                "Water information is currently unavailable.";
-        }
+        summary.textContent =
+            "Water information is currently unavailable.";
     }
 }
 
@@ -93,34 +94,31 @@ function createTypeOptions() {
         ...new Set(waterRecords.map(record => record.sourceType))
     ].filter(Boolean);
 
-    typeFilter.innerHTML =
-        '<option value="all">All types</option>';
+    typeFilter.innerHTML = '<option value="all">All types</option>';
 
     types.forEach(type => {
         const option = document.createElement("option");
-
         option.value = type;
         option.textContent = type;
-
         typeFilter.appendChild(option);
     });
 }
 
 
-// 5. Escape HTML before displaying text
+// 5. Escape HTML for safe display
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-        const characters = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
+    const characters = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    };
 
-        return characters[character];
-    });
+    return String(value ?? "").replace(/[&<>"']/g,
+        character => characters[character]
+    );
 }
 
 
@@ -129,47 +127,24 @@ function escapeHTML(value) {
 function updateDisplay() {
     const searchText = searchInput.value.toLowerCase().trim();
     const selectedType = typeFilter.value;
-    const sortValue = sortSelect.value;
-
-    // Search records
 
     filteredRecords = waterRecords.filter(record => {
-        const searchableText = [
+        const text = [
             record.sourceName,
             record.tole,
             record.sourceType,
             record.note
         ].join(" ").toLowerCase();
 
-        return searchableText.includes(searchText);
+        return text.includes(searchText) &&
+            (selectedType === "all" || record.sourceType === selectedType) &&
+            (!savedOnly.checked || favourites.includes(String(record.id)));
     });
 
-    // Filter by water source type
-
-    if (selectedType !== "all") {
-        filteredRecords = filteredRecords.filter(record =>
-            record.sourceType === selectedType
-        );
-    }
-
-    // Show favourites only
-
-    if (savedOnly.checked) {
-        filteredRecords = filteredRecords.filter(record =>
-            favourites.includes(String(record.id))
-        );
-    }
-
-    // Sort records by supply duration
-
-    if (sortValue === "hours-desc") {
-        filteredRecords.sort((a, b) =>
-            Number(b.hours || 0) - Number(a.hours || 0)
-        );
-    } else if (sortValue === "hours-asc") {
-        filteredRecords.sort((a, b) =>
-            Number(a.hours || 0) - Number(b.hours || 0)
-        );
+    if (sortSelect.value === "hours-desc") {
+        filteredRecords.sort((a, b) => Number(b.hours || 0) - Number(a.hours || 0));
+    } else if (sortSelect.value === "hours-asc") {
+        filteredRecords.sort((a, b) => Number(a.hours || 0) - Number(b.hours || 0));
     }
 
     displayRecords();
@@ -187,45 +162,31 @@ function displayRecords() {
             <p class="no-results">
                 No matching water information found.
                 Try changing your search or filter.
-            </p>
-        `;
-
+            </p>`;
         return;
     }
 
     filteredRecords.forEach(record => {
-        const isFavourite =
-            favourites.includes(String(record.id));
+        const isFavourite = favourites.includes(String(record.id));
 
         const card = document.createElement("article");
-
         card.className = "water-card";
 
-        const priceText =
-            record.price === null ||
-            record.price === undefined ||
-            record.price === ""
-                ? "Not available"
-                : "Rs. " + escapeHTML(record.price);
+        const price = record.price == null || record.price === ""
+            ? "Not available"
+            : `Rs. ${escapeHTML(record.price)}`;
 
         card.innerHTML = `
             <div class="card-top">
+                <span class="source-type">${escapeHTML(record.sourceType)}</span>
 
-                <span class="source-type">
-                    ${escapeHTML(record.sourceType)}
-                </span>
-
-                <button
-                    type="button"
+                <button type="button"
                     class="favourite-button"
                     data-id="${escapeHTML(record.id)}"
                     aria-pressed="${isFavourite}"
                     aria-label="${isFavourite ? "Remove from" : "Add to"} favourites">
-
                     ${isFavourite ? "★ Saved" : "☆ Save"}
-
                 </button>
-
             </div>
 
             <h3>${escapeHTML(record.sourceName)}</h3>
@@ -235,34 +196,22 @@ function displayRecords() {
             </p>
 
             <div class="card-details">
+                <p><strong>Supply duration:</strong> ${escapeHTML(record.hours)} hours</p>
 
-                <p>
-                    <strong>Supply duration:</strong>
-                    ${escapeHTML(record.hours)} hours
-                </p>
-
-                <p>
-                    <strong>Supply time:</strong>
-                    ${escapeHTML(record.startTime || "Not provided")}
-                    -
+                <p><strong>Supply time:</strong>
+                    ${escapeHTML(record.startTime || "Not provided")} -
                     ${escapeHTML(record.endTime || "Not provided")}
                 </p>
 
-                <p>
-                    <strong>Supply date:</strong>
+                <p><strong>Supply date:</strong>
                     ${escapeHTML(record.supplyDate || "Not provided")}
                 </p>
 
-                <p>
-                    <strong>Reported price:</strong>
-                    ${priceText}
-                </p>
+                <p><strong>Reported price:</strong> ${price}</p>
 
-                <p>
-                    <strong>Quality information:</strong>
+                <p><strong>Quality information:</strong>
                     ${escapeHTML(record.quality || "Unknown")}
                 </p>
-
             </div>
 
             <p class="card-note">
@@ -272,8 +221,7 @@ function displayRecords() {
             ${record.submitted ? `
                 <p class="record-status">
                     Community submitted · Not independently verified
-                </p>
-            ` : ""}
+                </p>` : ""}
         `;
 
         waterCards.appendChild(card);
@@ -286,9 +234,9 @@ function displayRecords() {
 function updateSummary() {
     const totalRecords = filteredRecords.length;
 
-    const totalHours = filteredRecords.reduce((total, record) => {
-        return total + Number(record.hours || 0);
-    }, 0);
+    const totalHours = filteredRecords.reduce(
+        (total, record) => total + Number(record.hours || 0), 0
+    );
 
     const averageHours = totalRecords
         ? (totalHours / totalRecords).toFixed(1)
@@ -301,59 +249,40 @@ function updateSummary() {
 }
 
 
-// 9. Save or remove favourites using event delegation
+// 9. Handle favourites using event delegation
 
 waterCards.addEventListener("click", event => {
     const button = event.target.closest(".favourite-button");
+    if (!button) return;
 
-    if (!button) {
-        return;
-    }
+    const id = String(button.dataset.id);
 
-    const recordId = String(button.dataset.id);
+    favourites = favourites.includes(id)
+        ? favourites.filter(item => item !== id)
+        : [...favourites, id];
 
-    if (favourites.includes(recordId)) {
-        favourites = favourites.filter(id => id !== recordId);
-    } else {
-        favourites.push(recordId);
-    }
-
-    localStorage.setItem(
-        "waterFavourites",
-        JSON.stringify(favourites)
-    );
-
+    localStorage.setItem("waterFavourites", JSON.stringify(favourites));
     updateDisplay();
 });
 
 
-// 10. Validate the report form
+// 10. Validate form fields
 
-function validateField(fieldId, errorId, message, condition) {
+function validateField(fieldId, errorId, message, invalid) {
     const field = document.getElementById(fieldId);
     const error = document.getElementById(errorId);
 
-    if (condition) {
-        if (error) {
-            error.textContent = message;
-        }
-
-        if (field) {
-            field.setAttribute("aria-invalid", "true");
-        }
-
-        return false;
-    }
-
-    if (error) {
-        error.textContent = "";
-    }
+    if (error) error.textContent = invalid ? message : "";
 
     if (field) {
-        field.removeAttribute("aria-invalid");
+        if (invalid) {
+            field.setAttribute("aria-invalid", "true");
+        } else {
+            field.removeAttribute("aria-invalid");
+        }
     }
 
-    return true;
+    return !invalid;
 }
 
 
@@ -361,141 +290,72 @@ function validateField(fieldId, errorId, message, condition) {
 
 reportForm.addEventListener("submit", event => {
     event.preventDefault();
-
     formMessage.textContent = "";
 
-    const sourceName =
-        document.getElementById("sourceName").value.trim();
-
-    const tole =
-        document.getElementById("tole").value.trim();
-
-    const sourceType =
-        document.getElementById("sourceType").value;
-
-    const supplyDateInput =
-        document.getElementById("supplyDate");
-
-    const supplyDate = supplyDateInput
-        ? supplyDateInput.value
-        : "";
-
-    const hoursInput =
-        document.getElementById("hours");
-
+    const sourceName = document.getElementById("sourceName").value.trim();
+    const tole = document.getElementById("tole").value.trim();
+    const sourceType = document.getElementById("sourceType").value;
+    const supplyDate = document.getElementById("supplyDate").value;
+    const hoursInput = document.getElementById("hours");
     const hours = Number(hoursInput.value);
-
-    const priceInput =
-        document.getElementById("price").value.trim();
-
+    const priceInput = document.getElementById("price").value.trim();
     const price = Number(priceInput);
-
-    const quality =
-        document.getElementById("quality").value;
-
-    const note =
-        document.getElementById("note").value.trim();
+    const quality = document.getElementById("quality").value;
+    const note = document.getElementById("note").value.trim();
 
     const checks = [
+        validateField("sourceName", "sourceNameError",
+            "Please enter a valid source name.", sourceName.length < 3),
 
-        validateField(
-            "sourceName",
-            "sourceNameError",
-            "Please enter a valid source name.",
-            sourceName.length < 3
-        ),
+        validateField("tole", "toleError",
+            "Please enter a valid tole name.", tole.length < 2),
 
-        validateField(
-            "tole",
-            "toleError",
-            "Please enter a valid tole name.",
-            tole.length < 2
-        ),
+        validateField("sourceType", "sourceTypeError",
+            "Please select a water source type.", sourceType === ""),
 
-        validateField(
-            "sourceType",
-            "sourceTypeError",
-            "Please select a water source type.",
-            sourceType === ""
-        ),
+        validateField("supplyDate", "supplyDateError",
+            "Please select the supply date.", supplyDate === ""),
 
-        validateField(
-            "supplyDate",
-            "supplyDateError",
-            "Please select the supply date.",
-            supplyDate === ""
-        ),
-
-        validateField(
-            "hours",
-            "hoursError",
+        validateField("hours", "hoursError",
             "Enter a number greater than 0 and up to 24.",
-            hoursInput.value === "" ||
-            !Number.isFinite(hours) ||
-            hours <= 0 ||
-            hours > 24
-        ),
+            hoursInput.value === "" || !Number.isFinite(hours) ||
+            hours <= 0 || hours > 24),
 
-        validateField(
-            "price",
-            "priceError",
+        validateField("price", "priceError",
             "Enter a valid price of 0 or more.",
-            priceInput !== "" &&
-            (!Number.isFinite(price) || price < 0)
-        ),
+            priceInput !== "" && (!Number.isFinite(price) || price < 0)),
 
-        validateField(
-            "quality",
-            "qualityError",
-            "Please select the quality information.",
-            quality === ""
-        )
-
+        validateField("quality", "qualityError",
+            "Please select the quality information.", quality === "")
     ];
 
     if (checks.includes(false)) {
-        formMessage.textContent =
-            "Please correct the highlighted errors.";
-
+        formMessage.textContent = "Please correct the highlighted errors.";
         return;
     }
 
-    // Create a new community-submitted record
-
     const newRecord = {
         id: "user-" + Date.now(),
-
         sourceName,
         tole,
         sourceType,
         supplyDate,
-
         startTime: "",
         endTime: "",
-
         hours,
-
         price: priceInput === "" ? null : price,
-
         quality,
         note,
-
         submitted: true
     };
 
-    // Add record to website
-
     submittedRecords.push(newRecord);
     waterRecords.push(newRecord);
-
-    // Save records in localStorage
 
     localStorage.setItem(
         "submittedWaterRecords",
         JSON.stringify(submittedRecords)
     );
-
-    // Update website
 
     createTypeOptions();
 
@@ -504,9 +364,6 @@ reportForm.addEventListener("submit", event => {
     savedOnly.checked = false;
 
     updateDisplay();
-
-    // Reset form and show message
-
     reportForm.reset();
 
     formMessage.textContent =
@@ -519,21 +376,13 @@ reportForm.addEventListener("submit", event => {
 function setTheme(isDark) {
     document.body.classList.toggle("dark-mode", isDark);
 
-    themeButton.textContent = isDark
-        ? "Light Mode"
-        : "Dark Mode";
+    themeButton.textContent = isDark ? "Light Mode" : "Dark Mode";
 
-    localStorage.setItem(
-        "waterTheme",
-        isDark ? "dark" : "light"
-    );
+    localStorage.setItem("waterTheme", isDark ? "dark" : "light");
 }
 
 themeButton.addEventListener("click", () => {
-    const isDark =
-        !document.body.classList.contains("dark-mode");
-
-    setTheme(isDark);
+    setTheme(!document.body.classList.contains("dark-mode"));
 });
 
 
@@ -545,10 +394,7 @@ sortSelect.addEventListener("change", updateDisplay);
 savedOnly.addEventListener("change", updateDisplay);
 
 
-// 14. Start the website
+// 14. Start website
 
-const savedTheme = localStorage.getItem("waterTheme");
-
-setTheme(savedTheme === "dark");
-
+setTheme(localStorage.getItem("waterTheme") === "dark");
 loadWaterData();

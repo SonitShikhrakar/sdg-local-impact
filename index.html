@@ -59,6 +59,10 @@
     alt="Traditional stone water spout in Kathmandu"
     class="hero-image"
 >
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
         </section>
 
         <!-- About Section -->
@@ -79,6 +83,7 @@
                 WaterWise 22 aims to make local water information easier
                 to find and understand.
             </p>
+        
 <img
     src="images/water-tap-jpg.jpg"
     alt="Water storage tank used for storing water"
@@ -92,15 +97,12 @@
             <p class="section-label">EXPLORE YOUR AREA</p>
 
             <h2>Local Water Information</h2>
-
             <p>
                 Search and explore the available water information
                 collected for the selected locality.
             </p>
-
             <!-- Search and Filters -->
             <div class="filters">
-
                 <div class="filter-group">
                     <label for="searchInput">Search water information</label>
                     <input
@@ -109,14 +111,12 @@
                         placeholder="Search by name or tole..."
                     >
                 </div>
-
                 <div class="filter-group">
                     <label for="typeFilter">Water source type</label>
                     <select id="typeFilter">
                         <option value="all">All types</option>
                     </select>
                 </div>
-
                 <div class="filter-group">
     <label for="sortSelect">Sort by</label>
     <select id="sortSelect">
@@ -125,24 +125,19 @@
         <option value="hours-asc">Shortest supply duration first</option>
     </select>
 </div>
-
                 <label class="saved-filter">
                     <input type="checkbox" id="savedOnly">
                     Show saved information only
                 </label>
-
             </div>
-
             <!-- Summary -->
             <div id="summary" class="summary-panel" aria-live="polite">
                 Loading water information...
             </div>
 <!-- Data Loading Message -->
 <p id="dataMessage" role="status" aria-live="polite"></p>
-
             <!-- JavaScript will display records here -->
             <div id="waterCards" class="water-grid"></div>
-
         </section>
 
         <!-- Report Form -->
@@ -155,9 +150,7 @@
             <p>
                 Know about a local water source or a change in its
                 supply information? Submit the details below.
-            </p>
-
-            
+            </p>    
 <form id="reportForm" novalidate>
 
     <!-- Source Name -->
@@ -167,7 +160,6 @@
         <span id="sourceNameError" class="error-message"
             aria-live="polite"></span>
     </div>
-
     <!-- Tole Name -->
     <div class="form-group">
         <label for="tole">Tole name *</label>
@@ -175,7 +167,6 @@
         <span id="toleError" class="error-message"
             aria-live="polite"></span>
     </div>
-
     <!-- Water Source Type -->
     <div class="form-group">
         <label for="sourceType">Water source type *</label>
@@ -190,16 +181,13 @@
         <span id="sourceTypeError" class="error-message"
             aria-live="polite"></span>
     </div>
-
     <!-- Supply Days -->
     <div class="form-group">
     <label for="supplyDate">Supply date</label>
-  <input type="text"
-       id="supplyDate"
-       placeholder="Enter supply date (DD/MM/YYYY)"
-       onfocus="this.type='date'"
-       onblur="if(!this.value) this.type='text'"
-       required>
+  <input
+    type="text"
+    id="supplyDate"
+>
     <small id="supplyDateError" class="field-error"></small>
 </div>
     <!-- Supply Hours -->
@@ -209,7 +197,6 @@
         <span id="hoursError" class="error-message"
             aria-live="polite"></span>
     </div>
-
     <!-- Price -->
     <div class="form-group">
     <label for="price">Reported price (Rs., optional)</label>
@@ -218,7 +205,6 @@
     <span id="priceError" class="error-message"
         aria-live="polite"></span>
     </div>
-
     <!-- Water Quality -->
     <div class="form-group">
         <label for="quality">Water quality information *</label>
@@ -231,20 +217,15 @@
         <span id="qualityError" class="error-message"
             aria-live="polite"></span>
     </div>
-
     <!-- Additional Note -->
     <div class="form-group">
         <label for="note">Additional note (optional)</label>
         <textarea id="note" rows="3" maxlength="150"></textarea>
     </div>
-
     <button type="submit" class="submit-button">
         Submit Information
     </button>
-
 </form>
-
-
             <p id="formMessage" role="status" aria-live="polite"></p>
 
         </section>
@@ -256,6 +237,5 @@
         <p>WaterWise 22 | SDG 6: Clean Water and Sanitation</p>
         <p>Web Technology Assignment</p>
     </footer>
-
 </body>
 </html>
